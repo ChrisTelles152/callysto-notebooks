@@ -6,6 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { findMockNotebook } from "@/lib/mock-data";
 import { formatCount, formatRelativeTime } from "@/lib/format";
+import { VoteButton } from "@/components/VoteButton";
 
 type Params = { user: string; slug: string };
 
@@ -70,13 +71,11 @@ export default async function NotebookPage({
         </div>
 
         {/* Actions */}
-        <div className="mt-5 flex flex-wrap gap-2">
-          <button
-            type="button"
-            className="px-3 py-1.5 rounded-md border border-ink-700 text-moon-100 hover:bg-ink-800 transition-colors text-sm"
-          >
-            ▲ Upvote · {formatCount(notebook.voteCount)}
-          </button>
+        <div className="mt-5 flex flex-wrap gap-2 items-start">
+          <VoteButton
+            notebookId="00000000-0000-0000-0000-000000000000"
+            initialCount={notebook.voteCount}
+          />
           <button
             type="button"
             className="px-3 py-1.5 rounded-md border border-ink-700 text-moon-100 hover:bg-ink-800 transition-colors text-sm"
