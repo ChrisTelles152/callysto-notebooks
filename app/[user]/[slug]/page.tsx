@@ -6,8 +6,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { findMockNotebook } from "@/lib/mock-data";
 import { formatCount, formatRelativeTime } from "@/lib/format";
+import VoteButton from "@/components/VoteButton";
 
 type Params = { user: string; slug: string };
+
+const PLACEHOLDER_USER_ID = "00000000-0000-0000-0000-000000000000";
 
 export default async function NotebookPage({
   params,
@@ -70,13 +73,13 @@ export default async function NotebookPage({
         </div>
 
         {/* Actions */}
-        <div className="mt-5 flex flex-wrap gap-2">
-          <button
-            type="button"
-            className="px-3 py-1.5 rounded-md border border-ink-700 text-moon-100 hover:bg-ink-800 transition-colors text-sm"
-          >
-            ▲ Upvote · {formatCount(notebook.voteCount)}
-          </button>
+        <div className="mt-5 flex flex-wrap items-start gap-2">
+          <VoteButton
+            notebookId={notebook.id}
+            initialVoteCount={notebook.voteCount}
+            initialHasVoted={false}
+            userId={PLACEHOLDER_USER_ID}
+          />
           <button
             type="button"
             className="px-3 py-1.5 rounded-md border border-ink-700 text-moon-100 hover:bg-ink-800 transition-colors text-sm"

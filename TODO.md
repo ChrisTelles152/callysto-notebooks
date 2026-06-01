@@ -56,7 +56,6 @@
 - [ ] Inline cell-level comment system
 - [ ] Threaded replies
 - [ ] Markdown rendering in comments
-- [ ] Notebook upvotes
 - [ ] Comment upvotes
 - [ ] Ranked feeds (Recent / Top / Trending)
 - [ ] Notification system (reply to your comment, fork of your notebook)
@@ -89,6 +88,7 @@
 - [x] Purchase callysto.io (2026-06-01, GoDaddy, $59.99/yr, order #4101768411)
 - [x] Create GitHub repo: Chris-Side-Projects/callysto-notebooks (2026-06-01)
 - [x] Write INTENT.md, PLAN.md, TODO.md, CLAUDE.md, CODING.md, README.md
+- [x] Implement notebook upvotes with optimistic UI (2026-06-01)
 - [x] Decide stack: Next.js + PostgreSQL + R2 + nbconvert + NextAuth + Railway
 - [x] Decide execution model: read-only v1, sandboxed execution v3
 - [x] Decide open source: yes (MIT/Apache 2.0)

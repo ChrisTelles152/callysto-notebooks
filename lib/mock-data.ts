@@ -8,6 +8,7 @@ export type MockUser = {
 };
 
 export type MockNotebook = {
+  id: string;
   slug: string;
   title: string;
   description: string;
@@ -43,6 +44,7 @@ const dlee: MockUser = {
 
 export const mockNotebooks: MockNotebook[] = [
   {
+    id: "123e4567-e89b-12d3-a456-426614174001",
     slug: "replicating-card-krueger-1994",
     title: "Replicating Card & Krueger (1994) on minimum wage effects",
     description:
@@ -60,6 +62,7 @@ export const mockNotebooks: MockNotebook[] = [
     commentCount: 11,
   },
   {
+    id: "123e4567-e89b-12d3-a456-426614174002",
     slug: "covid-mortality-undercount-bayes",
     title: "A Bayesian look at COVID mortality undercounts",
     description:
@@ -76,6 +79,7 @@ export const mockNotebooks: MockNotebook[] = [
     commentCount: 27,
   },
   {
+    id: "123e4567-e89b-12d3-a456-426614174003",
     slug: "gpt4-arithmetic-replication",
     title: "Does GPT-4 actually do arithmetic? Replicating Frieder et al.",
     description:
@@ -93,6 +97,7 @@ export const mockNotebooks: MockNotebook[] = [
     commentCount: 14,
   },
   {
+    id: "123e4567-e89b-12d3-a456-426614174004",
     slug: "kaplan-meier-from-scratch",
     title: "Kaplan–Meier survival curves from scratch",
     description:
@@ -109,6 +114,7 @@ export const mockNotebooks: MockNotebook[] = [
     commentCount: 5,
   },
   {
+    id: "123e4567-e89b-12d3-a456-426614174005",
     slug: "housing-price-elasticity-by-msa",
     title: "Housing price elasticity by MSA, 2010–2024",
     description:
@@ -125,6 +131,7 @@ export const mockNotebooks: MockNotebook[] = [
     commentCount: 9,
   },
   {
+    id: "123e4567-e89b-12d3-a456-426614174006",
     slug: "rct-power-calculations-walkthrough",
     title: "RCT power calculations: a practical walkthrough",
     description:
