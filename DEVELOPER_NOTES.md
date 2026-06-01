@@ -2,7 +2,7 @@
 
 *Local dev setup, environment, deployment. Update as the stack gets built.*
 
-**Status:** Stub — populate once project is scaffolded.
+**Status:** Phase 0 scaffold complete (2026-06-01). Updated after initial Next.js + Drizzle setup.
 
 ---
 
@@ -19,28 +19,35 @@
 
 ## Local Dev Setup
 
-*(Populate once scaffolded)*
-
 ```bash
 # Clone
 git clone https://github.com/Chris-Side-Projects/callysto-notebooks.git
 cd callysto-notebooks
 
-# Install
+# Install (includes drizzle-orm, postgres driver, next-auth@beta)
 npm install
 
 # Environment
 cp .env.example .env.local
-# Fill in values (see Environment Variables below)
+# Fill DATABASE_URL (can use local Postgres or Railway), NEXTAUTH_SECRET, etc.
 
-# Database
-# Run PostgreSQL locally or use Railway dev database
-npm run db:migrate
+# (Future) Database migrations with Drizzle
+# npx drizzle-kit generate
+# npx drizzle-kit migrate
 
-# Dev server
+# Dev server (Turbopack)
 npm run dev
 # → http://localhost:3000
+
+# Typecheck
+npx tsc --noEmit
+
+# Build (must be clean before any commit/push)
+npm run build
 ```
+
+**Important:** The project name in package.json is currently `callysto-grok` (from workspace). Update before first deploy if needed.
+
 
 ---
 
@@ -84,16 +91,19 @@ R2_PUBLIC_URL=...
 
 ---
 
-## Key Directories *(populate as scaffolded)*
+## Key Directories (current after Phase 0 scaffold)
 
 ```
-app/              Next.js app router pages + API routes
-components/       Shared React components
-lib/              Utilities, DB client, auth config, R2 client
-scripts/          Build-time scripts (nbconvert rendering, etc.)
-migrations/       DB migrations (Drizzle or Prisma)
-public/           Static assets
+app/                    Next.js App Router (page.tsx, layout.tsx, [username]/..., submit/, login/)
+app/[username]/[slug]   Notebook detail page (URL: /@user/slug)
+components/             NotebookCard, AuthButtons, future shared UI
+lib/db/schema.ts        Drizzle ORM tables (users, notebooks, comments, votes)
+lib/db/                 (future: index.ts client, queries, relations)
+.env.example            All required vars (DB, Auth, R2)
 ```
+
+No `src/` directory (standard Next.js App Router layout).
+
 
 ---
 
@@ -111,7 +121,17 @@ public/           Static assets
 ## Important Notes for Coding Agents
 
 - Read `INTENT.md` and `PLAN.md` before touching anything
-- No new dependencies without flagging to Chris
+- **No new dependencies without flagging to Chris** (drizzle-orm + postgres + next-auth@beta were added explicitly per the Phase 0 build task spec)
 - All commits: `edwardtheclaw / edward.the.claw@gmail.com`
 - Never commit `.env.local` or any secrets
-- Run `npm run build` before pushing to confirm no type errors
+- Run `npm run build` (and `tsc --noEmit`) before pushing to confirm zero errors — see AGENTS.md + CODING.md
+- Current phase: Phase 0 Foundation. Do not implement Phase 1+ submission pipeline, real auth flows, or execution yet.
+
+## Current Stack Realities (Phase 0)
+
+- Next.js 16.2 (Turbopack), React 19, Tailwind 4 (config-free via @import + @theme)
+- Drizzle ORM v0.45 + `postgres` driver (no drizzle-kit added yet)
+- next-auth@beta (v5) — v4 stable does not support React 19 cleanly
+- No database client initialized yet (schema only; connection + queries in Phase 1)
+- All notebook "data" is mock in components for the scaffold
+

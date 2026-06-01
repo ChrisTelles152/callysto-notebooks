@@ -6,19 +6,31 @@
 
 ## 🔴 Active
 
-*Nothing in progress yet.*
+*Phase 0 scaffold complete. Next up: Railway + R2 + CI + deploy.*
 
 ---
 
 ## 🟡 Up Next (Phase 0 — Foundation)
 
-- [ ] Scaffold Next.js project (`npx create-next-app@latest`)
+- [x] Scaffold Next.js project (`npx create-next-app@latest`) — **DONE** (edwardtheclaw)
 - [ ] Set up Railway project: app service + PostgreSQL add-on
 - [ ] Create R2 bucket: `callysto-notebooks`
 - [ ] Configure DNS: callysto.io → Railway deployment (Cloudflare)
 - [ ] Set up GitHub Actions: lint + build on push to main
-- [ ] Write DEVELOPER_NOTES.md (local dev setup, env vars, deploy)
-- [ ] Deploy empty shell (just homepage placeholder) to callysto.io
+- [ ] Write / update DEVELOPER_NOTES.md (local dev setup, env vars, deploy)
+- [ ] Deploy to callysto.io
+
+## ✅ Done this session (scaffold)
+
+- Full Next.js 16 + TS + Tailwind v4 + ESLint scaffold
+- Drizzle ORM schema (users, notebooks, comments, votes) matching PLAN.md
+- Homepage with hero + 6 realistic mock NotebookCards
+- Submit form (upload + GitHub URL + metadata)
+- Notebook detail route (`/@username/slug`) with rendered placeholder + mock comments
+- Root layout with clean nav + AuthButtons client component
+- .env.example with all required vars
+- tsc --noEmit + `npm run build` both green (0 errors)
+- Stub routes: /explore, /topics, /login, /@user (profile)
 
 ---
 

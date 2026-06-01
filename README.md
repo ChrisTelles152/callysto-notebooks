@@ -10,4 +10,4 @@
 
 ---
 
-*Status: Early planning. Not yet in development.*
+*Status: Phase 0 scaffold complete. Next.js + Tailwind + Drizzle schema defined. See TODO.md for active work.*
