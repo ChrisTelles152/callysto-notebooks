@@ -108,6 +108,45 @@ public/           Static assets
 
 ---
 
+## Phase 1 Runtime Requirements (Submit API)
+
+The `POST /api/notebooks` endpoint (and future render paths) requires:
+
+- Python 3 available on PATH (`python3`)
+- nbconvert installed: `python3 -m pip install nbconvert`
+- On Railway / prod images: ensure the base image or build step installs Python + the package (the API route declares `export const runtime = "nodejs"` so it has access to the host Python).
+
+**nbconvert install notes:**
+- Local: `python3 -m pip install nbconvert` (or `pip install nbconvert`).
+- Also recommended for full fidelity: `python3 -m pip install "nbconvert[all]"` or at minimum `jupyter_client`, `ipykernel` for metadata.
+- The API calls via `child_process.spawn("python3", ["-m", "nbconvert", ...])` — no shell, explicit.
+- If the python3 process cannot find nbconvert module, the handler returns 500 `{ "error": "Rendering unavailable", "code": "NBCONVERT_MISSING" }`.
+- Timeout: 60s enforced on render.
+
+If nbconvert is missing at runtime the endpoint returns:
+```
+{ "error": "Rendering unavailable", "code": "NBCONVERT_MISSING" }
+```
+
+Local seed for the placeholder user (required for FK until real auth lands):
+
+```sql
+INSERT INTO users (id, username, email, auth_provider, auth_provider_id, display_name, created_at)
+VALUES (
+  '00000000-0000-0000-0000-000000000000',
+  'chris',
+  'chris@example.com',
+  'github',
+  'seed-placeholder-chris',
+  'Chris',
+  NOW()
+) ON CONFLICT (id) DO NOTHING;
+```
+
+(The submit endpoint auto-seeds this row on first use.)
+
+---
+
 ## Important Notes for Coding Agents
 
 - Read `INTENT.md` and `PLAN.md` before touching anything

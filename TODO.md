@@ -6,7 +6,7 @@
 
 ## 🔴 Active
 
-*Nothing in progress yet.*
+* Phase 1 submit flow (notebook POST API + R2 + nbconvert + form wiring) — in progress / implemented per task spec.
 
 ---
 
@@ -25,12 +25,12 @@
 ## 🟢 Backlog — Phase 1 (Read + Publish)
 
 ### Notebook submission
-- [ ] Upload .ipynb file endpoint + R2 storage
-- [ ] GitHub URL fetch + store endpoint
+- [x] Upload .ipynb file endpoint + R2 storage
+- [x] GitHub URL fetch + store endpoint
 - [ ] GitHub OAuth repo connect (auto-sync)
-- [ ] nbconvert render pipeline (Python microservice or CLI step)
-- [ ] Notebook metadata form (title, description, tags, study link)
-- [ ] Draft / publish toggle
+- [x] nbconvert render pipeline (via spawn + temp file at upload time)
+- [x] Notebook metadata form (title, description, tags, study link + studyTitle)
+- [ ] Draft / publish toggle (currently always draft on submit)
 
 ### Auth
 - [ ] NextAuth setup: GitHub OAuth
